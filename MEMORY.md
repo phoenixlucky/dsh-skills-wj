@@ -160,6 +160,13 @@
   - README 同步：`最近更新` 2026-12-01；结构图 211 → 214 篇；official 表五行改（taste-skill 11-27、ui-ux-pro-max 11-30 + 83 文件/3.7 MiB + rev `8dcc92c1`、officecli 12-01、vision-liao-memory 11-28、zerotoken v1.17.0→**v1.18.0** + 11-30 + 能力披露说明）；skills 表两个 GoogleChrome skill 改 tag **v1.0.3** / 11-30 / 214 篇 / 标识 `2026_11_26-0b45137d`；变更日志加「未发布（2026-12-01，建议升 1.2.7）」。
   - 打包口径：`npm pack --dry-run` → **278 文件 / 858,262 B / 解包 2,665,675 B / shasum `09ec10ba…`**（1.2.6 是 275 / 828,037）；`official/` 仍不进包，增量全部来自 `skills/modern-web-guidance` 的 3 篇新 guide 与改写。
 
+- 2026-12-01 第二十四轮（用户「发1.2.7」）：**1.2.7 已发布**——提交 `135878a`、annotated tag `v1.2.7` 已推 `main`；`npm publish` 成功（`+ @tinyforge/dsh-skills-wj@1.2.7`，日志 `http fetch PUT 202`，`G:\caches\npm\_logs\2026-12-01T02_03_21_350Z-debug-0.log` 第 32 行）。
+  - 包体：**278 文件 / 858,267 B / 解包 2,665,728 B / sha1 `97ace0dc47f09d6946e98d5b5e08093f20edda9b`**，与 dry-run 逐位一致。
+  - **EOL 先行的做法验证有效**：本轮先改 version、再转 CRLF、再 dry-run，dry-run 与 publish 的 shasum 完全一致（1.2.6 那轮因顺序反了差过一次）。
+  - 传播：PUT 02:03:21Z → `dist-tags.latest` 02:06:05Z 变 1.2.7，**约 2 分 44 秒**（三次实测 2:44 / 3:13 / 3:14，可预期 3 分钟内）。
+  - registry 反向核验（`.tmp/verify-tarball-127.mjs`）：tarball 858,267 B、sha1 = `dist.shasum`、278 条目；包内 README 22,099 B 含「版本 1.2.7」行与 1.2.7 变更条、提到 v1.0.3 / 214 篇 / zerotoken v1.18.0；`skills/modern-web-guidance` **215 文件 / 214 篇**、检索标识 `2026_11_26-0b45137d`、三篇新 WebGPU guide 均在包内；`official/` 不在包内；`package.json` 1.2.7。
+  - 未做：GitHub Release `v1.2.7` 未建（tag 已在远端）；桌面 profile 未升（`dsh plugin --profile desktop add @tinyforge/dsh-skills-wj@1.2.7 --save-exact` 才在 GUI 生效）。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
