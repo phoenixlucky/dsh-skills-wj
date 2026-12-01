@@ -165,7 +165,9 @@
   - **EOL 先行的做法验证有效**：本轮先改 version、再转 CRLF、再 dry-run，dry-run 与 publish 的 shasum 完全一致（1.2.6 那轮因顺序反了差过一次）。
   - 传播：PUT 02:03:21Z → `dist-tags.latest` 02:06:05Z 变 1.2.7，**约 2 分 44 秒**（三次实测 2:44 / 3:13 / 3:14，可预期 3 分钟内）。
   - registry 反向核验（`.tmp/verify-tarball-127.mjs`）：tarball 858,267 B、sha1 = `dist.shasum`、278 条目；包内 README 22,099 B 含「版本 1.2.7」行与 1.2.7 变更条、提到 v1.0.3 / 214 篇 / zerotoken v1.18.0；`skills/modern-web-guidance` **215 文件 / 214 篇**、检索标识 `2026_11_26-0b45137d`、三篇新 WebGPU guide 均在包内；`official/` 不在包内；`package.json` 1.2.7。
-  - 未做：GitHub Release `v1.2.7` 未建（tag 已在远端）；桌面 profile 未升（`dsh plugin --profile desktop add @tinyforge/dsh-skills-wj@1.2.7 --save-exact` 才在 GUI 生效）。
+  - GitHub Release **`v1.2.7` 已补建**（用户随后要求）：`gh release create v1.2.7 --title "v1.2.7 - 同步上游 modern-web-guidance v1.0.3 + zerotoken 摘要纠错" --notes-file .tmp\release-127.md`，API 复核 `draft:false`、`prerelease:false`、`published 2026-12-01T02:08:06Z`、`releases/latest` 指向 v1.2.7、正文 1493 字符，地址 <https://github.com/phoenixlucky/dsh-skills-wj/releases/tag/v1.2.7>。备注用 `--notes-file` 落文件再传，避免 PowerShell 吞引号/反引号。
+  - **Release 历史有空档**：现有 release 为 v1.2.7、v1.2.4、v1.2.3、v1.2.2、v1.2.1、v1.2.0、v1.0.0 —— **v1.2.5 与 v1.2.6 只有 tag、没有 Release 条目**（当时轮次未建）。要补齐可用 `gh release create v1.2.5 --notes-file …` 挂已有 tag。
+  - 仍未做：桌面 profile 未升（`dsh plugin --profile desktop add @tinyforge/dsh-skills-wj@1.2.7 --save-exact` 才在 GUI 生效）。
 
 ## 待确认
 
