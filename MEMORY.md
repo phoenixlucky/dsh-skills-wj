@@ -174,6 +174,13 @@
   - 纯文档改动：`package.json` 仍 **1.2.7**，未发版、未提交；README 变更日志不加条目（等下个内容版本一并记），已按 `AGENTS.md` 新增条目把引文格式定为「《书名·篇名》：「原文」」。
   - 文件状态：`AGENTS.md` 在 `.gitignore`（本地规范），`MEMORY.md` **已被 git 跟踪**（历史提交内），本轮只追加、未改历史，也未 `git rm`。
 
+- 2026-12-01 第二十六轮（用户「提交、发版」）：**1.2.8 已发布**——提交 `9464253`（`1.2.8: README 导语并引《尉缭子·战威》与《孙子·虚实》`）、annotated tag `v1.2.8`（tag 对象 `65495dad`，指向 9464253）已推 `main`；`npm publish` 成功（`+ @tinyforge/dsh-skills-wj@1.2.8`，日志 `http fetch PUT 202`，`.tmp/npm-cache/_logs/2026-12-01T02_15_26_418Z-debug-0.log` 第 32 行）。
+  - 包体：**278 文件 / 858,492 B / 解包 2,666,523 B / sha1 `ba9659e81e5251c2356612dc1169a7ba19d7b1ee`**，dry-run 与 publish 逐位一致；EOL 先行照旧（改 version 前后 `README.md` 211 行、`package.json` 54 行均为纯 CRLF，零 lone-LF）。
+  - 传播：PUT 02:15:28Z → `dist-tags.latest` 02:18:46Z 变 1.2.8，**约 3 分 18 秒**（四次实测 2:44 / 3:13 / 3:14 / 3:18，均 4 分钟内）。
+  - registry 反向核验（`.tmp/verify-128.mjs`）：tarball sha1 = `dist.shasum`、278 条目；包内 README 22,894 B 含《尉缭子·战威》与《孙子·虚实》两段引文、「| 版本 | `1.2.8` |」行与 1.2.8 变更条；`package.json` 1.2.8。
+  - GitHub Release `v1.2.8` 已建（`gh release create v1.2.8 --notes-file .tmp\release-128.md`），<https://github.com/phoenixlucky/dsh-skills-wj/releases/tag/v1.2.8>；**release 历史仍缺 v1.2.5 / v1.2.6**（只有 tag）。
+  - 仍未做：桌面 profile 未升（`dsh plugin --profile desktop add @tinyforge/dsh-skills-wj@1.2.8 --save-exact` 才在 GUI 生效）。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
