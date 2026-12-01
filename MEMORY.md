@@ -153,6 +153,13 @@
   - 本轮只读核查，未改任何 skill 内容、README 或版本号。
   - **2026-12-01 补：内容级复核（用户追问「这些你不看下内容更新没」）——上一轮只比了日期，这轮在两次提交之间比了文件级 diff，结论修正两处**：① `taste-skill` `6c0b5c78..952435f6` 4 个提交、全仓只动 3 文件，**`skills/taste-skill/` 下 0 变更**（赞助商页之类），摘要条无需改；② `officecli` `fecece3e..257d8763` 7 个提交、11 文件，**`skills/` 下 0 变更**（改的是 CLI 帮助与文档），我们镜像的 SKILL.md 仍准确；③ `vision-liao-memory` cognee 253 提交 / 300 文件，但 `.agents/skills/` 只动了 `cognee-performance`、`cognee-permissions`、`docstring-author`、`docstring-critic` 四条，**与我们镜像的两条无关**；④ **`zerotoken-skill` 真变了且摘要已失真**：`cc26fda4..6303425b` 版本 **1.17.0 → 1.18.0**，SKILL.md +9/−8 把检索从 `grep`/`glob` 改成 **ripgrep 优先**（`rg -l` 定范围、`rg -n` 拿行号），新增 `references/ripgrep.md`（+52 行）、`references/tool-mapping.md` 更新；上游 frontmatter 还声明了 `metadata.security.capabilities`（filesystem-read / filesystem-write / batch-edit）与 `scripts/zt.py` 入口，**而我们摘要条写的是「This guide does not grant tools, permissions, or file access.」——这句话对上 1.18.0 是错的**，需改；⑤ `ui-ux-pro-max` 与 `modern-web-guidance` 的内容变更清单已在上一段，需实际同步。
 
+- 2026-12-01 第二十三轮（用户「更新到最新版」，即上一轮列出的四项）：全部执行完毕，提交前 `check:skills` → `OK 21`，未发版（`package.json` 仍 1.2.6，README 记「未发布，建议升 1.2.7」）。
+  - **`skills/modern-web-guidance` → 上游 tag v1.0.3**（commit `9eb7c288`）：`.tmp/sync-1201.mjs` 按 blob sha 只拉真变化，`+3 ~27 -0`，落地后**逐 blob 复核 215/215、0 差异**；guides **214 篇**，检索标识已是 `2026_11_26-0b45137d`（SKILL.md 8874 B 上游 / 本地含 CRLF）。
+  - **`official/ui-ux-pro-max` → `8dcc92c1`**：`+2 ~11 -0`，**83/83、0 差异**（新增 `data/stacks/pyside6-qss.csv`、`scripts/tests/test_ambient_motion.py`）。注入的 `source-url` / `synced-from` 已更新为 `8dcc92c1` 与 2026-12-01。
+  - **`official/zerotoken-skill` 摘要重写**（这条是事实纠错，不只是同步）：对齐上游 v1.18.0——补 ripgrep 优先检索（`rg -l` 定范围 / `rg -n` 取行号）、四档模式表、`references/*.md` 按需读取、`scripts/zt.py` 单一入口；**删掉原文「This guide does not grant tools, permissions, or file access.」**，改为能力披露段（filesystem-read/write、batch-edit、编码转换、GBK 污染检测、git 本地配置、`.zerotoken/environment.json`）。摘要保持无 `version` 字段的约定，版本只记在 README 列。
+  - README 同步：`最近更新` 2026-12-01；结构图 211 → 214 篇；official 表五行改（taste-skill 11-27、ui-ux-pro-max 11-30 + 83 文件/3.7 MiB + rev `8dcc92c1`、officecli 12-01、vision-liao-memory 11-28、zerotoken v1.17.0→**v1.18.0** + 11-30 + 能力披露说明）；skills 表两个 GoogleChrome skill 改 tag **v1.0.3** / 11-30 / 214 篇 / 标识 `2026_11_26-0b45137d`；变更日志加「未发布（2026-12-01，建议升 1.2.7）」。
+  - 打包口径：`npm pack --dry-run` → **278 文件 / 858,262 B / 解包 2,665,675 B / shasum `09ec10ba…`**（1.2.6 是 275 / 828,037）；`official/` 仍不进包，增量全部来自 `skills/modern-web-guidance` 的 3 篇新 guide 与改写。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。

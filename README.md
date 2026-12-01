@@ -12,7 +12,7 @@
 | 包 | npm [`@tinyforge/dsh-skills-wj`](https://www.npmjs.com/package/@tinyforge/dsh-skills-wj) |
 | 版本 | `1.2.6` |
 | 许可 | 自有内容 MIT；`figma-design-skill` 上游 MIT；`chrome-extensions`、`modern-web-guidance` 上游 Apache-2.0（GoogleChrome/modern-web-guidance） |
-| 最近更新 | 2026-11-24 |
+| 最近更新 | 2026-12-01 |
 
 ## 结构
 
@@ -23,7 +23,7 @@ official/                        官方目录：由 @deepseek-ai/dsh-skill-offic
 skills/                          bundle 根：SKILL.md + 可选 references/、guides/
   zuowang-skill/                 自有
   chrome-extensions/             外部引入（SKILL.md + 19 篇 references/extensions + 4 篇 webstore）
-  modern-web-guidance/           外部引入（SKILL.md + 211 篇 guides/**）
+  modern-web-guidance/           外部引入（SKILL.md + 214 篇 guides/**）
   mcp-builder/                   外部引入 anthropics/skills（SKILL.md + reference/ 5 篇 + scripts/ 4 个，11 个文件）
   webapp-testing/                外部引入 anthropics/skills（SKILL.md + scripts/with_server.py + examples/ 3 个，6 个文件）
   frontend-design/               外部引入 anthropics/skills（SKILL.md + LICENSE.txt，2 个文件）
@@ -57,13 +57,13 @@ package.json                     dsh.bundle 声明与 check:skills 脚本
 | `release-notes` | 同上 | 未知 | 未知 | 摘要条，`source-note` 记待补 |
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | **v7.0.2** | 2026-11-04 | 全文：15 个 skill 归档于 `reference/`（rev `22f0b463`） |
 | `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | **v5.3.3** | 2026-11-22 | 全文（rev `ebd8654c`） |
-| `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **v2.5.1** | 2026-11-23 | 摘要条（上游 1631 文件 / 34.9 MiB，未镜像） |
-| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | **v2.15.0** | 2026-11-24 | 全文：81 文件 / 3.6 MiB（rev `f2f7266b`） |
-| `officecli` | [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | **v1.0.163** | 2026-11-20 | 全文（rev `fecece3e`，SKILL.md 25.8 KiB） |
-| `vision-liao-memory` | [topoteretes/cognee](https://github.com/topoteretes/cognee) · `.agents/skills/` | 无 tag | 2026-11-20 | 全文：`cognee-recall` 作正文 + `reference/cognee-improve-sessions.md`（rev `1961133d`） |
+| `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **v2.5.1** | 2026-11-27 | 摘要条（上游 1631 文件 / 34.9 MiB，未镜像；11-27 那批提交未触及 skill 正文） |
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | **v2.15.0** | 2026-11-30 | 全文：83 文件 / 3.7 MiB（rev `8dcc92c1`） |
+| `officecli` | [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | **v1.0.163** | 2026-12-01 | 全文（SKILL.md 25.8 KiB，与上游一致；12-01 的提交只动 CLI 文档） |
+| `vision-liao-memory` | [topoteretes/cognee](https://github.com/topoteretes/cognee) · `.agents/skills/` | 无 tag | 2026-11-28 | 全文：`cognee-recall` 作正文 + `reference/cognee-improve-sessions.md`（rev `1961133d`；cognee 后 253 个提交未触及这两条） |
 | `github` | [clawhub.ai/steipete/github](https://clawhub.ai/steipete/github) | 无版本号 | 2026-06-17 | 摘要条（非 GitHub 仓库，无法核对） |
 | `moon-lovers` | [phoenixlucky/moon-lovers-skill](https://github.com/phoenixlucky/moon-lovers-skill) | **v1.4.5** | 2026-06-18 | 摘要条（上游仓库**无 LICENSE**，未获再分发授权） |
-| `zerotoken-skill` | [phoenixlucky/zerotoken-skill](https://github.com/phoenixlucky/zerotoken-skill) | **v1.17.0** | 2026-10-16 | 摘要条（上游 **GPL-3.0**，与本库 MIT 不兼容，未镜像） |
+| `zerotoken-skill` | [phoenixlucky/zerotoken-skill](https://github.com/phoenixlucky/zerotoken-skill) | **v1.18.0** | 2026-11-30 | 摘要条（上游 **GPL-3.0**，与本库 MIT 不兼容，未镜像；摘要已按 1.18.0 校正，含能力披露） |
 | `weiliaozi-skill` | [phoenixlucky/weiliaozi-skill](https://github.com/phoenixlucky/weiliaozi-skill) | **v2.2.1** | 2026-09-24 | 全文：8 文件 / 2.9 MiB（rev `0f96cdcd`） |
 
 > 「上游更新」取上游默认分支最新提交时间（Asia/Shanghai）；有 tag 的写 tag，无 tag 的写最新提交。摘要条只跟版本，不携带上游正文。来源未确认的三个标「未知」，不做推测。
@@ -73,8 +73,8 @@ package.json                     dsh.bundle 声明与 check:skills 脚本
 | skill | 来源 | 版本 | 上游更新 | 本地 |
 | --- | --- | --- | --- | --- |
 | `zuowang-skill` | [phoenixlucky/zuowang-skill](https://github.com/phoenixlucky/zuowang-skill) | 无版本号（rev `28a90409`） | 2026-11-19 | 与上游一致（148 行） |
-| `chrome-extensions` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) · `skills/chrome-extensions` | 仓库 tag **v1.0.2** | 2026-11-23 | 与上游一致（24 个文件） |
-| `modern-web-guidance` | 同上 · `skills/modern-web-guidance` | 仓库 tag **v1.0.2**；skill 内标识 **`2026_11_16-268fb9ea`** | 2026-11-23 | 与上游一致（17 个 guides 主题 / 211 篇） |
+| `chrome-extensions` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) · `skills/chrome-extensions` | 仓库 tag **v1.0.3** | 2026-11-30 | 与上游一致（24 个文件，v1.0.3 内该目录无变化） |
+| `modern-web-guidance` | 同上 · `skills/modern-web-guidance` | 仓库 tag **v1.0.3**；skill 内标识 **`2026_11_26-0b45137d`** | 2026-11-30 | 与上游一致（17 个 guides 主题 / 214 篇） |
 | `mcp-builder` | [anthropics/skills](https://github.com/anthropics/skills) · `skills/mcp-builder` | 无 tag（rev `e4bb5d96`） | 2026-11-16 | 与上游一致（11 个文件） |
 | `webapp-testing` | 同上 · `skills/webapp-testing` | 无 tag（rev `e4bb5d96`） | 2026-11-16 | 与上游一致（6 个文件） |
 | `frontend-design` | 同上 · `skills/frontend-design` | 无 tag（rev `e4bb5d96`） | 2026-11-16 | 与上游一致（2 个文件） |
@@ -185,6 +185,7 @@ npm 包里只有 `cordis.patch.yml` + `icon.webp` + `locale/*.json` + `skills/` 
 - **1.2.6**（2026-11-24）新增 4 个 skill + `official/` 6 条升级为上游全文：从 <https://github.com/anthropics/skills>（rev `e4bb5d96`）**全文镜像** 4 个 skill 到 `skills/`——`mcp-builder`（11 文件 / 160 KiB，MCP 服务器开发指南，DSH 侧此前无对应能力）、`webapp-testing`（6 文件 / 22 KiB，Playwright 本地应用测试 + `scripts/with_server.py`）、`frontend-design`（2 文件 / 19 KiB，审美方向）、`pdf`（12 文件 / 69 KiB，pypdf / 表单 / OCR）。四者均按上游逐 blob 校验一致（共 31 文件 / 270 KiB），目录内保留 Apache-2.0 `LICENSE.txt`，**不生成摘要条**；`check:skills` → 21 篇通过，`skills/` 由 3 个增到 7 个。
   - 同轮把 `official/` 里 6 条摘要条升级为**上游全文**（原位替换，目录名仍与 provider `SKILL_DIRS` 一致，`check:skills` 不变）：`superpowers`（上游无单体 skill，15 个 skill 全文归档 `reference/`，索引由 frontmatter 自动生成，80 文件 / 436 KiB）、`ponytail`（`ebd8654c`）、`officecli`（`fecece3e`）、`ui-ux-pro-max`（`f2f7266b`，81 文件 / 3.6 MiB）、`weiliaozi-skill`（`0f96cdcd`，8 文件 / 2.9 MiB）、`vision-liao-memory`（cognee `1961133d`）。**未镜像的 7 条及原因**：`taste-skill` 上游 34.9 MiB、`zerotoken-skill` 上游 GPL-3.0、`moon-lovers` 上游无 LICENSE、`bug-hunt`/`code-review`/`release-notes` 上游不存在、`github` 非 GitHub 仓库。
   - 本版只改内容与文档：`skills/` 3→7 个、`official/` 6 条换全文；`official/` 不进 npm，包体增量全部来自 `skills/`（275 文件 / 827,952 B）。版本号随本版升到 **1.2.6** 并发布到 npm。
+- **未发布（2026-12-01，建议升 1.2.7）**：`modern-web-guidance` 同步上游 tag **v1.0.3**（30 项：新增 `custom-ml-model-inference.md`、`data-parallel-computation.md`、`large-scene-rendering.md` 三篇 WebGPU 主题，改写 27 项含 `SKILL.md`；212 → **215 文件 / 214 篇**，检索标识 `2026_11_16-268fb9ea` → **`2026_11_26-0b45137d`**，逐 blob 比对 0 差异）；`official/ui-ux-pro-max` 同步上游 `8dcc92c1`（13 项：新增 `data/stacks/pyside6-qss.csv`、`scripts/tests/test_ambient_motion.py`，改写 `SKILL.md`、`data/*`、`scripts/*` 与 3 个 fixture；81 → **83 文件**，0 差异）。**`official/zerotoken-skill` 摘要按上游 v1.18.0 校正**：补 ripgrep 优先的检索方式与 `scripts/zt.py` 入口，并改掉原来「不授予任何工具与文件访问」的表述——1.18.0 在上游 frontmatter 声明了 filesystem-read/write、batch-edit、编码转换等能力，旧表述与事实不符。`chrome-extensions` 在 v1.0.3 内无变化。
 
 ## 第三方内容与许可
 
