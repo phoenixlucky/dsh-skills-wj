@@ -10,7 +10,7 @@
 | --- | --- |
 | 仓库 | <https://github.com/phoenixlucky/dsh-skills-wj>（公开） |
 | 包 | npm [`@tinyforge/dsh-skills-wj`](https://www.npmjs.com/package/@tinyforge/dsh-skills-wj) |
-| 版本 | `1.2.6` |
+| 版本 | `1.2.7` |
 | 许可 | 自有内容 MIT；`figma-design-skill` 上游 MIT；`chrome-extensions`、`modern-web-guidance` 上游 Apache-2.0（GoogleChrome/modern-web-guidance） |
 | 最近更新 | 2026-12-01 |
 
@@ -185,7 +185,7 @@ npm 包里只有 `cordis.patch.yml` + `icon.webp` + `locale/*.json` + `skills/` 
 - **1.2.6**（2026-11-24）新增 4 个 skill + `official/` 6 条升级为上游全文：从 <https://github.com/anthropics/skills>（rev `e4bb5d96`）**全文镜像** 4 个 skill 到 `skills/`——`mcp-builder`（11 文件 / 160 KiB，MCP 服务器开发指南，DSH 侧此前无对应能力）、`webapp-testing`（6 文件 / 22 KiB，Playwright 本地应用测试 + `scripts/with_server.py`）、`frontend-design`（2 文件 / 19 KiB，审美方向）、`pdf`（12 文件 / 69 KiB，pypdf / 表单 / OCR）。四者均按上游逐 blob 校验一致（共 31 文件 / 270 KiB），目录内保留 Apache-2.0 `LICENSE.txt`，**不生成摘要条**；`check:skills` → 21 篇通过，`skills/` 由 3 个增到 7 个。
   - 同轮把 `official/` 里 6 条摘要条升级为**上游全文**（原位替换，目录名仍与 provider `SKILL_DIRS` 一致，`check:skills` 不变）：`superpowers`（上游无单体 skill，15 个 skill 全文归档 `reference/`，索引由 frontmatter 自动生成，80 文件 / 436 KiB）、`ponytail`（`ebd8654c`）、`officecli`（`fecece3e`）、`ui-ux-pro-max`（`f2f7266b`，81 文件 / 3.6 MiB）、`weiliaozi-skill`（`0f96cdcd`，8 文件 / 2.9 MiB）、`vision-liao-memory`（cognee `1961133d`）。**未镜像的 7 条及原因**：`taste-skill` 上游 34.9 MiB、`zerotoken-skill` 上游 GPL-3.0、`moon-lovers` 上游无 LICENSE、`bug-hunt`/`code-review`/`release-notes` 上游不存在、`github` 非 GitHub 仓库。
   - 本版只改内容与文档：`skills/` 3→7 个、`official/` 6 条换全文；`official/` 不进 npm，包体增量全部来自 `skills/`（275 文件 / 827,952 B）。版本号随本版升到 **1.2.6** 并发布到 npm。
-- **未发布（2026-12-01，建议升 1.2.7）**：`modern-web-guidance` 同步上游 tag **v1.0.3**（30 项：新增 `custom-ml-model-inference.md`、`data-parallel-computation.md`、`large-scene-rendering.md` 三篇 WebGPU 主题，改写 27 项含 `SKILL.md`；212 → **215 文件 / 214 篇**，检索标识 `2026_11_16-268fb9ea` → **`2026_11_26-0b45137d`**，逐 blob 比对 0 差异）；`official/ui-ux-pro-max` 同步上游 `8dcc92c1`（13 项：新增 `data/stacks/pyside6-qss.csv`、`scripts/tests/test_ambient_motion.py`，改写 `SKILL.md`、`data/*`、`scripts/*` 与 3 个 fixture；81 → **83 文件**，0 差异）。**`official/zerotoken-skill` 摘要按上游 v1.18.0 校正**：补 ripgrep 优先的检索方式与 `scripts/zt.py` 入口，并改掉原来「不授予任何工具与文件访问」的表述——1.18.0 在上游 frontmatter 声明了 filesystem-read/write、batch-edit、编码转换等能力，旧表述与事实不符。`chrome-extensions` 在 v1.0.3 内无变化。
+- **1.2.7**（2026-12-01）同步上游最新：`modern-web-guidance` 同步上游 tag **v1.0.3**（30 项：新增 `custom-ml-model-inference.md`、`data-parallel-computation.md`、`large-scene-rendering.md` 三篇 WebGPU 主题，改写 27 项含 `SKILL.md`；212 → **215 文件 / 214 篇**，检索标识 `2026_11_16-268fb9ea` → **`2026_11_26-0b45137d`**，逐 blob 比对 0 差异）；`official/ui-ux-pro-max` 同步上游 `8dcc92c1`（13 项：新增 `data/stacks/pyside6-qss.csv`、`scripts/tests/test_ambient_motion.py`，改写 `SKILL.md`、`data/*`、`scripts/*` 与 3 个 fixture；81 → **83 文件**，0 差异）。**`official/zerotoken-skill` 摘要按上游 v1.18.0 校正**：补 ripgrep 优先的检索方式与 `scripts/zt.py` 入口，并改掉原来「不授予任何工具与文件访问」的表述——1.18.0 在上游 frontmatter 声明了 filesystem-read/write、batch-edit、编码转换等能力，旧表述与事实不符。`chrome-extensions` 在 v1.0.3 内无变化。本版随内容更新升到 **1.2.7** 并发布到 npm。
 
 ## 第三方内容与许可
 
