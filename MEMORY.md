@@ -202,6 +202,13 @@
   - **推送已补成（同日，用户「重试一下」）**：代理恢复后（探测 7890 / 7891 / 7892 均开放）直接 `git push origin main` 成功，`463c7c0..818a87e` **快进**；注意本轮 push 命令并未显式设置 `HTTPS_PROXY`，说明 git 走的是 **Windows 系统代理设置**，代理进程起来即可用。
   - 未做：tag / GitHub Release / npm 发布（本轮只要求同步内容；`package.json` 仍 1.2.8，README 记「未发布，建议升 1.2.9」）。
 
+- 2026-12-08 第二十七轮（用户「发新版，并且更新github仓库about」）：**1.2.9 已发布 + 仓库 About 已更新**。
+  - 发版：`package.json` 1.2.8 → **1.2.9**（先改 version → 转 CRLF → dry-run → commit `f53efc3` → annotated tag `v1.2.9` → 双 push → publish）。`npm publish` 成功（`+ @tinyforge/dsh-skills-wj@1.2.9`，日志 `http fetch PUT 202`），包体 **281 文件 / 873,806 B / 解包 2,714,793 B / sha1 `d00fe6c41e32a2c1ec9df1984d249f382262c486`**，与 dry-run 逐位一致。
+  - 传播：`dist-tags.latest` 在 02:18:58Z 变 1.2.9（PUT 约 02:15），**约 3 分钟余**，与此前 2–3 分钟区间一致。
+  - registry 反向核验（`.tmp/verify-tarball-129.mjs`）：tarball 873,806 B、sha1 = `dist.shasum`、281 条目；包内 README（24,029 B / 16,972 字符）含「版本 1.2.9」行与 1.2.9 变更条、提到 v2.2.0 / v1.0.4 / 215 篇；`skills/zuowang-skill` 三件齐（`SKILL.md` + `references/instruction-audit.md` + `LICENSE`）；`skills/modern-web-guidance` **216 文件 / 215 篇**，`skeleton.md` 与 `tooltip.md` 在包内、旧 `interest-triggered-tooltips.md` 已不在、检索标识 `2026_12_03-43a3eefc`；`official/` 不进包；`package.json` 1.2.9。
+  - **GitHub Release `v1.2.9` 已建**：`gh release create v1.2.9 --title "v1.2.9 - zuowang v2.2.0、modern-web-guidance v1.0.4、ui-ux-pro-max 最新" --notes-file .tmp\release-129.md` → <https://github.com/phoenixlucky/dsh-skills-wj/releases/tag/v1.2.9>。
+  - **仓库 About 已更新**（此前是 v1.0.0 时代的过期文本、homepage 为 null、topics 为空）：`gh repo edit --description … --homepage https://www.npmjs.com/package/@tinyforge/dsh-skills-wj --add-topic …`。现描述为「WJ 武库：21 个版本化 DeepSeek Harness skill（official 目录 14 + skills 7：zuowang / chrome-extensions / modern-web-guidance / mcp-builder / webapp-testing / frontend-design / pdf）。整仓即一个 DSH bundle，可 npm 安装。」；**topics 10 个**：agent-skills、ai-agents、claude-skills、deepseek-harness、developer-tools、dsh、dsh-bundle、mcp、prompt-engineering、skill-library。API 复核确认三项均已落库。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
