@@ -10,7 +10,7 @@
 | --- | --- |
 | 仓库 | <https://github.com/phoenixlucky/dsh-skills-wj>（公开） |
 | 包 | npm [`@tinyforge/dsh-skills-wj`](https://www.npmjs.com/package/@tinyforge/dsh-skills-wj) |
-| 版本 | `1.2.8` |
+| 版本 | `1.2.9` |
 | 许可 | 自有内容 MIT；`figma-design-skill` 上游 MIT；`chrome-extensions`、`modern-web-guidance` 上游 Apache-2.0（GoogleChrome/modern-web-guidance） |
 | 最近更新 | 2026-12-08 |
 
@@ -186,7 +186,7 @@ npm 包里只有 `cordis.patch.yml` + `icon.webp` + `locale/*.json` + `skills/` 
   - 同轮把 `official/` 里 6 条摘要条升级为**上游全文**（原位替换，目录名仍与 provider `SKILL_DIRS` 一致，`check:skills` 不变）：`superpowers`（上游无单体 skill，15 个 skill 全文归档 `reference/`，索引由 frontmatter 自动生成，80 文件 / 436 KiB）、`ponytail`（`ebd8654c`）、`officecli`（`fecece3e`）、`ui-ux-pro-max`（`f2f7266b`，81 文件 / 3.6 MiB）、`weiliaozi-skill`（`0f96cdcd`，8 文件 / 2.9 MiB）、`vision-liao-memory`（cognee `1961133d`）。**未镜像的 7 条及原因**：`taste-skill` 上游 34.9 MiB、`zerotoken-skill` 上游 GPL-3.0、`moon-lovers` 上游无 LICENSE、`bug-hunt`/`code-review`/`release-notes` 上游不存在、`github` 非 GitHub 仓库。
   - 本版只改内容与文档：`skills/` 3→7 个、`official/` 6 条换全文；`official/` 不进 npm，包体增量全部来自 `skills/`（275 文件 / 827,952 B）。版本号随本版升到 **1.2.6** 并发布到 npm。
 - **1.2.7**（2026-12-01）同步上游最新：`modern-web-guidance` 同步上游 tag **v1.0.3**（30 项：新增 `custom-ml-model-inference.md`、`data-parallel-computation.md`、`large-scene-rendering.md` 三篇 WebGPU 主题，改写 27 项含 `SKILL.md`；212 → **215 文件 / 214 篇**，检索标识 `2026_11_16-268fb9ea` → **`2026_11_26-0b45137d`**，逐 blob 比对 0 差异）；`official/ui-ux-pro-max` 同步上游 `8dcc92c1`（13 项：新增 `data/stacks/pyside6-qss.csv`、`scripts/tests/test_ambient_motion.py`，改写 `SKILL.md`、`data/*`、`scripts/*` 与 3 个 fixture；81 → **83 文件**，0 差异）。**`official/zerotoken-skill` 摘要按上游 v1.18.0 校正**：补 ripgrep 优先的检索方式与 `scripts/zt.py` 入口，并改掉原来「不授予任何工具与文件访问」的表述——1.18.0 在上游 frontmatter 声明了 filesystem-read/write、batch-edit、编码转换等能力，旧表述与事实不符。`chrome-extensions` 在 v1.0.3 内无变化。本版随内容更新升到 **1.2.7** 并发布到 npm。
-- **未发布（2026-12-08，建议升 1.2.9）**：`zuowang-skill` 同步上游 **v2.2.0**（`0cec60c9`，+53/−5：新增「守常」常驻指令层与 KEEP/MOVE/CUT 分箱，新增 `references/instruction-audit.md` 89 行、`LICENSE`）；`modern-web-guidance` 同步上游 tag **v1.0.4**（22 项：新增 `guides/ui-components/skeleton.md` 324 行，`interest-triggered-tooltips.md` **重命名为 `tooltip.md`** 并同步 3 处交叉引用，20 篇改写；215 → **216 文件 / 215 篇**，检索标识 → `2026_12_03-43a3eefc`）；`official/ui-ux-pro-max` 同步 `ad81b313`（15 项：新增 6 个测试，`design_system.py` +381/−59 等；83 → **89 文件**）；`official/vision-liao-memory` 重取 cognee `351fc327` 的 `cognee-recall` 正文（11820 字符）。四者均逐 blob 复核 0 差异；`chrome-extensions` 在 v1.0.4 内无变化。
+- **1.2.9**（2026-12-08）同步上游最新：`zuowang-skill` 同步上游 **v2.2.0**（`0cec60c9`，+53/−5：新增「守常」常驻指令层与 KEEP/MOVE/CUT 分箱，新增 `references/instruction-audit.md` 89 行、`LICENSE`）；`modern-web-guidance` 同步上游 tag **v1.0.4**（22 项：新增 `guides/ui-components/skeleton.md` 324 行，`interest-triggered-tooltips.md` **重命名为 `tooltip.md`** 并同步 3 处交叉引用，20 篇改写；215 → **216 文件 / 215 篇**，检索标识 → `2026_12_03-43a3eefc`）；`official/ui-ux-pro-max` 同步 `ad81b313`（15 项：新增 6 个测试，`design_system.py` +381/−59 等；83 → **89 文件**）；`official/vision-liao-memory` 重取 cognee `351fc327` 的 `cognee-recall` 正文（11820 字符）。四者均逐 blob 复核 0 差异；`chrome-extensions` 在 v1.0.4 内无变化。本版随内容更新升到 **1.2.9** 并发布到 npm。
 - **1.2.8**（2026-12-01）README 导语换典：撤掉「杜预号『武库』，满腹兵甲」，改为并引《尉缭子·战威》「凡兵，有以道胜，有以威胜，有以力胜」与《孙子·虚实》「兵无常势，水无常形」，收句「武库不执一胜，亦无定势——官定条目、自有、引入，同库版本化，按需而取」：前者对三条来路，后者对按需取用。紧接的简介由一句长句拆成三句（先「整仓库可作为一个 DSH bundle 安装」，再 `official/` 14 个，再 `skills/` 7 个），数字与口径均未变。纯文档改动，`skills/`、`official/` 内容与挂载方式不变；npm 页面的 README 随本版同步。
 
 ## 第三方内容与许可
