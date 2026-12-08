@@ -199,7 +199,8 @@
   - README 同步 12 处：`最近更新` 2026-12-08；结构图 214 → **215 篇**、`zuowang-skill` 行注明 v2.2.0 与 references；anthropics 四行 rev `e4bb5d96` → `c82f95bc`、日期 2026-12-05（该 rev 仅动 `claude-api`，我们 4 个未变）；`zuowang-skill` 行改「无 tag（skill 内 2.2.0；rev `0cec60c9`）| 2026-12-02 | 与上游一致（32 KiB）」；两个 GoogleChrome skill 改 tag **v1.0.4** / 12-07 / 215 篇 / 标识 `2026_12_03-43a3eefc`；`ui-ux-pro-max` 89 文件 / `ad81b313`；`officecli` **v1.0.164** / 12-07；`vision-liao-memory` `351fc327` / 12-05；第三方许可节 anthropics 的 rev 说明；变更日志加「未发布（2026-12-08，建议升 1.2.9）」。
   - 验收：`check:skills` → **OK 21**；`npm pack --dry-run` → **281 文件 / 873,814 B / 解包 2,714,740 B**（1.2.8 为 278 / 858,267）。
   - **推送受阻（环境，非代码）**：提交 `f429b73` 已在本地，但 `git push` 连续失败——`Recv failure: Connection was reset` / `schannel: failed to receive handshake, SSL/TLS connection failed`（HTTP/1.1 与默认都试过）。网络探测结论：**`api.github.com`、`raw.githubusercontent.com`、`registry.npmjs.org` 直连均 200，但 `github.com/<repo>.git/info/refs` 直连 10 s 超时**；本机常见代理端口（7890/7891/7892/7893/7897/1080/1081/10808/10809/8080/8888/20171/4780）**全部未监听**——即上一轮可用的 `127.0.0.1:7892` 代理已停，git 走 https 因此不通。远端当时仍指 `463c7c05`，本地领先 1 个提交，**一旦代理恢复，普通 `git push` 即为快进**（无需强推）。
-  - 未做（受上述影响）：`git push` 与后续可能的 tag/Release/npm 发布（`npm publish` 用的是 registry 直连，历史上无需代理，代理没恢复也能发）。
+  - **推送已补成（同日，用户「重试一下」）**：代理恢复后（探测 7890 / 7891 / 7892 均开放）直接 `git push origin main` 成功，`463c7c0..818a87e` **快进**；注意本轮 push 命令并未显式设置 `HTTPS_PROXY`，说明 git 走的是 **Windows 系统代理设置**，代理进程起来即可用。
+  - 未做：tag / GitHub Release / npm 发布（本轮只要求同步内容；`package.json` 仍 1.2.8，README 记「未发布，建议升 1.2.9」）。
 
 ## 待确认
 
