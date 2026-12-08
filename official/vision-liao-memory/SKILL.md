@@ -6,7 +6,7 @@ description: >-
   sessions, context vs answer, citations, debugging empty results) and session memory write-back
   with improve() (session_id, bridging sessions into the permanent graph, ImproveResult stages).
 source-url: https://github.com/topoteretes/cognee
-synced-from: topoteretes/cognee@1961133d, 全文镜像于 2026-11-24（cognee-recall 作正文，cognee-improve-sessions 见 reference/）
+synced-from: topoteretes/cognee@351fc327, 全文镜像于 2026-12-08（cognee-recall 作正文，cognee-improve-sessions 见 reference/）
 ---
 # Query memory with recall()
 
@@ -116,9 +116,9 @@ Session and trace search is keyword overlap, not embeddings.
 
 ### Filters and knobs
 
-- `top_k=15`: per dataset, not in total. The default HYBRID caps each lane
-  at `min(top_k, 10)`; set `chunks_top_k` / `entities_top_k` /
-  `facts_top_k` in `retriever_specific_config` to go higher.
+- `top_k=15`: per dataset, not in total. The default HYBRID gives it to each
+  of its lanes; set `chunks_top_k` / `entities_top_k` / `facts_top_k` in
+  `retriever_specific_config` to size one lane on its own.
 - `node_name=["AI"]` (+ `node_name_filter_operator="OR"|"AND"`): restricts
   graph/chunk/completion types to data remembered with that `node_set`.
   SUMMARIES, CHUNKS_LEXICAL, GRAPH_REPORT, CYPHER, NATURAL_LANGUAGE, CODE and

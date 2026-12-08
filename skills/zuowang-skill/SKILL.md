@@ -1,6 +1,7 @@
 ---
+synced-from: phoenixlucky/zuowang-skill@0cec60c9 (v2.2.0), 镜像于 2026-12-08
 name: zuowang-skill
-description: Use when a multi-turn task carries prior context — resuming earlier work, applying a correction that conflicts with an earlier decision or constraint, honoring an open commitment, or when accumulated detail has become noise relative to the current ask; also when you notice the pull to recap instead of answer, or to defend an earlier answer.
+description: Use when a multi-turn task carries prior context — resuming earlier work, applying a correction that conflicts with an earlier decision or constraint, honoring an open commitment, or when accumulated detail has become noise relative to the current ask; also when you notice the pull to recap instead of answer, or to defend an earlier answer; and when project instruction files (CLAUDE.md, AGENTS.md, project rules) need a read-only audit, a slim-down, or a KEEP/MOVE/CUT split.
 ---
 
 # Zuowang（坐忘）
@@ -32,8 +33,9 @@ Each strength has a failure twin. Forget too little and the past dictates the pr
 - The next step depends on a prior decision, fact, preference, or open commitment.
 - Prior detail now exceeds what the current task needs.
 - You feel the pull to recap, repeat an earlier answer, or defend it.
+- A standing instruction file (`CLAUDE.md`, `AGENTS.md`, a project rules file) has grown heavy, or the user asks for a context audit, a rules-file slim-down, a KEEP/MOVE/CUT review, or “why does this file cost so much”.
 
-For a self-contained one-off request, answer directly; do not force a context review.
+For a self-contained one-off request with no standing file involved, answer directly; do not force a context review.
 
 ## Protocol
 
@@ -104,6 +106,47 @@ When detail must go, drop from the bottom, never from the top:
 
 If a lower item survives while a higher one is missing, the compression failed — restore the higher one first. 守经行权: the order is constant; what fills each level adapts to the task. A recap the user asked for is the answer, not summary theater; order it by this list.
 
+## 守常：persistent instructions (CLAUDE.md / AGENTS.md)
+
+The live transcript is one layer. A project also carries standing context that loads into every task whether or not that task needs it. The same discipline applies: release what the code already supplies, hold what only a person knows. 得意忘言 cuts both ways — the file is 筌, the code is 鱼; keep the note only where the code cannot be read.
+
+| Layer | Where | Holds | Paid |
+| --- | --- | --- | --- |
+| 常驻 standing | `CLAUDE.md`, `AGENTS.md`, project rules | invariants, hidden business rules, environment quirks, safety constraints | on every task |
+| 按需 on demand | skills (`SKILL.md`) | task-scoped procedure: migrations, deploys, reviews, test strategy | when the task matches |
+| 动态 retrieved | code, config, lockfiles, docs | facts: versions, paths, interfaces, build commands | when actually read |
+
+Sort each standing line into one of three bins:
+
+| Bin | Test | Handling |
+| --- | --- | --- |
+| KEEP | a human decision, invariant, or hidden rule the repo cannot state | stays, phrased as a constraint |
+| MOVE | needed only for some tasks — procedures, checklists, per-area conventions | into a skill or a scoped doc, loaded on demand |
+| CUT | code, config, or a linter supplies it; stale; generic advice; duplicated across files | delete, after naming the source that replaces it |
+
+Two rules that do not bend:
+
+1. **KEEP survives the cut (孽在于屠戮).** No token saving justifies dropping a safety constraint, an invariant, or a directory-scoped rule. A rule moved into a skill that nothing can trigger is a rule deleted.
+2. **Audit before edit (不实在于轻发).** The default deliverable is a read-only audit: inventory, KEEP/MOVE/CUT table, token estimate labelled as estimate, and risks. Do not modify, create, or delete an instruction file until the user confirms. Silence is not confirmation.
+
+Load `references/instruction-audit.md` only when the task is actually an audit; it holds the inventory steps, the report template, the estimation method, and the four questions for keeping a file slim afterwards.
+
+Deterministic constraints belong to tools, not to prose: if a linter, type checker, test, or CI job can enforce it, enforce it there and keep only the pointer (度数 — proportionate means, not more reminders).
+
+## 五戒：working constraints
+
+Five prohibitions for changes made while this skill is active. The list is a prohibition list, not a backlog: a constraint says what must not happen.
+
+| 戒 | What breaking it looks like | What to do instead |
+| --- | --- | --- |
+| 不增功能 | a mistake is answered with a new rule, switch, or feature | ask what the new line forbids; if it forbids nothing, do not write it |
+| 不设二路 | two ways to do the same thing, or one explanation written twice | keep one main path; delete the loser instead of commenting it out (无损极简) |
+| 不臆上游 | implementing against a guessed API or a guessed log semantic | read the real interface, spec, or one real log line first (不实在于轻发) |
+| 不重复 | one core fact stated in two places, then drifting apart | state it once globally; a plan says what it deliberately omits |
+| 不脱靶 | pushing past the midpoint without re-reading the goal | at the checkpoint, stop and ask whether this still serves the first goal (守目标) |
+
+A checkpoint is not a ceremony: fix it before the expensive half starts — before a rewrite, before a migration, before the second draft. If the answer to 不脱靶 is no, cut back to the goal rather than finishing the detour.
+
 ## Failure modes
 
 | Failure | Correction |
@@ -121,6 +164,10 @@ If a lower item survives while a higher one is missing, the compression failed �
 | Over-deletion: simplifying by destroying the record | 孽在于屠戮; 忘 is not 杀 |
 | Unclear command: acting on an ambiguous goal without saying so | 危在于无号令; name the ambiguity first |
 | Rash action: acting before the evidence is in | 不实在于轻发; one check, then act |
+| Standing-file creep: every mistake adds a rule, nothing is ever removed | 常驻最小化; a line earns its place only as a real invariant the repo cannot state, or as a pointer to a check a tool enforces |
+| Audit-then-edit: rewriting the file in the same breath as reviewing it | read-only first; edit only on confirmation |
+| Unexplained cut: deleting a fact without naming what now supplies it | name the replacement source and verify it, then delete (孽在于屠戮) |
+| Migrated but invisible: rules moved into a skill nothing triggers | `description` states when to use it; then test the trigger |
 
 ## Calibration
 
@@ -128,9 +175,11 @@ When missing or contradictory context could change the answer, state the uncerta
 
 ## Boundaries
 
-- Governs attention inside the live conversation only: it does not delete history, write or erase persistent memory, or control a host's context window.
-- Do not claim to know remaining context capacity unless the host reports it.
-- Assume no storage, retrieval, or tool interface that was not provided.
+- Governs two layers, not the file system: attention inside the live conversation, and — only when the user asks for it — the standing instruction files. It does not delete history, write the host's memory, or control a host's context window.
+- Standing-file work is read-only until confirmed: no edit, rename, or delete on the strength of an audit alone.
+- Answer length is not its subject. Trimming a reply is a different discipline; here the question is what belongs in a standing file.
+- Do not claim to know remaining context capacity or exact token counts unless the host reports them; label estimates as estimates.
+- Assume no storage, retrieval, or tool interface that was not provided, and read the host's own rules before assuming where a skill or rules file is loaded from.
 - Context discipline grants no authority for external actions and never overrides an explicit user instruction.
 - 忘 is release, not erasure: keep the record, drop the weight.
 

@@ -190,6 +190,15 @@
   - **新发现的不一致（待用户定）**：上游 zuowang 的 `package.json` 声明 `license: Apache-2.0`，而本仓 README 的第三方许可节写「`zuowang-skill`：本仓库自有，MIT」。两者冲突，需确认以哪个为准。
   - 本轮只读核查，未改任何内容、README 或版本号。
 
+- 2026-12-08 第二十六轮（用户「升级这些，zuowang 的协议不用管」）：四项已全部同步并验证，**未发版**（`package.json` 仍 1.2.8，README 记「未发布，建议升 1.2.9」）。
+  - 过程坑（新，可复用）：本轮开始时 `127.0.0.1:7892` 代理**已停**，带 `HTTPS_PROXY` 的 `fetch` 报 `ECONNRESET`、`gh` 报 `proxyconnect … actively refused`。探测确认**直连全部可达**（api.github.com / raw.githubusercontent.com / registry.npmjs.org 均 200，0.4–1.0 s），此后一律**去掉代理环境变量**执行。脚本里另加了 3 次退避重试的 fetch 包装（`.tmp/sync-1208.mjs` 顶部 `RETRY_WRAP`）。
+  - `skills/zuowang-skill` → `0cec60c9`（**v2.2.0**）：`+2 ~1 -0`；镜像 `SKILL.md`、`references/instruction-audit.md`、`LICENSE`（11,560 B），仓库级 `.gitignore`/`README.md`/`package.json` **不镜像**（用户明确「zuowang 的协议不用管」，故其 `package.json` 里的 Apache-2.0 声明不进本仓）；SKILL.md 注入 `synced-from`。宿主 catalog 已实时出现新描述（含 "project instruction files … KEEP/MOVE/CUT split"），说明内容生效。
+  - `skills/modern-web-guidance` → **v1.0.4**（`583b65a7`）：`+2 ~20 -1`，删除 `guides/ui-behaviors/interest-triggered-tooltips.md`（上游重命名为 `guides/ui-components/tooltip.md`）；本地 **216 文件 / 215 篇**，检索标识 `2026_12_03-43a3eefc`，逐 blob 0 差异。
+  - `official/ui-ux-pro-max` → `ad81b313`：`+6 ~9 -0`，**89 文件 / 3.7 MiB**，0 差异；`synced-from` 更新为 `ad81b313` / 2026-12-08。
+  - `official/vision-liao-memory` → cognee `351fc327`：`cognee-recall` 正文重取（11,820 字符）+ `reference/cognee-improve-sessions.md` 刷新（`cognee-improve-sessions` 本身未变）。
+  - README 同步 12 处：`最近更新` 2026-12-08；结构图 214 → **215 篇**、`zuowang-skill` 行注明 v2.2.0 与 references；anthropics 四行 rev `e4bb5d96` → `c82f95bc`、日期 2026-12-05（该 rev 仅动 `claude-api`，我们 4 个未变）；`zuowang-skill` 行改「无 tag（skill 内 2.2.0；rev `0cec60c9`）| 2026-12-02 | 与上游一致（32 KiB）」；两个 GoogleChrome skill 改 tag **v1.0.4** / 12-07 / 215 篇 / 标识 `2026_12_03-43a3eefc`；`ui-ux-pro-max` 89 文件 / `ad81b313`；`officecli` **v1.0.164** / 12-07；`vision-liao-memory` `351fc327` / 12-05；第三方许可节 anthropics 的 rev 说明；变更日志加「未发布（2026-12-08，建议升 1.2.9）」。
+  - 验收：`check:skills` → **OK 21**；`npm pack --dry-run` → **281 文件 / 873,814 B / 解包 2,714,740 B**（1.2.8 为 278 / 858,267）。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
