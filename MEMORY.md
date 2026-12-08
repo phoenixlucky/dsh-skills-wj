@@ -181,6 +181,15 @@
   - GitHub Release `v1.2.8` 已建（`gh release create v1.2.8 --notes-file .tmp\release-128.md`），<https://github.com/phoenixlucky/dsh-skills-wj/releases/tag/v1.2.8>；**release 历史仍缺 v1.2.5 / v1.2.6**（只有 tag）。
   - 仍未做：桌面 profile 未升（`dsh plugin --profile desktop add @tinyforge/dsh-skills-wj@1.2.8 --save-exact` 才在 GUI 生效）。
 
+- 2026-12-08 第二十五轮（用户「检查一下上游更新」，距上次 7 天；工作区在 `f150e67`、版本 1.2.7）：**4 项内容型落后**，其余与上游一致。
+  - **`skills/zuowang-skill` 落后一个大版本**：本地 `28a90409`（v2.0.0 时代）→ 上游 `0cec60c9`（2026-12-02，**Release 2.2.0**）。变更 5 文件：`SKILL.md` **+53/−5**（新增「守常：persistent instructions」层——`CLAUDE.md`/`AGENTS.md` 常驻层的 KEEP/MOVE/CUT 分箱、`孽在于屠戮`/`不实在于轻发` 两条硬规则、把审计细节指向 `references/instruction-audit.md`）、**新增 `references/instruction-audit.md`（89 行）**、**新增 `package.json`**（`"version": "2.2.0"`、**`"license": "Apache-2.0"`**）、README/`.gitignore` 改动。
+  - **`skills/modern-web-guidance` 落后一个 tag：v1.0.3 → v1.0.4**（2026-12-07T15:00Z，commit `583b65a7`）：22 文件——新增 `guides/ui-components/skeleton.md`（+324 行）；**`guides/ui-behaviors/interest-triggered-tooltips.md` 重命名为 `guides/ui-components/tooltip.md`**（另有 3 篇的交叉引用同步改指 tooltip）；20 篇改写（`SKILL.md` +2/−2 改空/弱检索的 fallback 流程为 `list --categories` → `list -c <name>`）；215 → **216 文件**（guides 214 → 215）。检索标识 `2026_11_26-0b45137d` → **`2026_12_03-43a3eefc`**（8940 B）。`skills/chrome-extensions` 在 v1.0.4 内 **0 变更**。
+  - **`official/ui-ux-pro-max` 落后**：`8dcc92c1` → `ad81b313`（2026-12-07），release 仍 v2.15.0。15 文件：**新增 6 个测试**（ansi_display_width / chinese_script_locale / cjk_search_aliases / design_system_density / detect_page_type / search_cli_options），改写 `SKILL.md`、`scripts/core.py` +118/−6、`design_system.py` **+381/−59**、`preview.py`、`search.py`、fixture 与 3 个既有测试。83 → **89 文件**（与宿主 catalog 里 `ui-ux-pro-max` 描述从 79/192/119/17/22 变为 80/194/141/20/23 相符）。
+  - **`official/vision-liao-memory` 落后**：cognee `1961133d..351fc327`（515 提交）中 **`cognee-recall/SKILL.md` 被修改**（我们把它作正文），`cognee-improve-sessions` 未动 → 只需重同步 recall 正文。
+  - **只改记录、内容未变**：`officecli` release **v1.0.163 → v1.0.164**（2026-12-07）但 `257d8763..4220c0bd` 中 `skills/` 下 **0 变更**；anthropics HEAD 前进到 `c82f95bc`（12-05）但两提交只动 `claude-api`，我们 4 个 skill **0 变更**；`taste-skill`/`superpowers`/`ponytail`/`figma`/`moon-lovers`/`zerotoken-skill`/`weiliaozi-skill` HEAD 均未动（weiliaozi 的 png "差异" 仍是通用脚本对二进制的假阳性）。
+  - **新发现的不一致（待用户定）**：上游 zuowang 的 `package.json` 声明 `license: Apache-2.0`，而本仓 README 的第三方许可节写「`zuowang-skill`：本仓库自有，MIT」。两者冲突，需确认以哪个为准。
+  - 本轮只读核查，未改任何内容、README 或版本号。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
