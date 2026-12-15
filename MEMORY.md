@@ -229,6 +229,15 @@
   - **未变**：anthropics HEAD 仍 `c82f95bc`（四个 skill 0 差异）；`zuowang-skill` `0cec60c9` 未动；`taste-skill` `952435f6`、`figma` `a3cf9cd3`、`moon-lovers` `7a9b9915`、`zerotoken-skill` `6303425b`（v1.18.0）、`weiliaozi-skill` `0f96cdcd` 均未动；weiliaozi 的 png 仍为二进制假阳性。
   - 网络：本轮不带代理直连 api.github.com / raw 均正常（`gh auth token` 可用），无需代理。
 
+- 2026-12-15 第二十九轮（用户「一并更新，然后发 1.2.11」）：**四项已同步 + 两项版本记录更新 + 1.2.11 已发布**。提交 `858f075`（发版）、annotated tag `v1.2.11` 均已推；`npm publish` 成功（`+ @tinyforge/dsh-skills-wj@1.2.11`，日志 `2026-12-15T01_30_46_239Z-debug-0.log` 第 32 行 `http fetch PUT 202`，7905 ms）。
+  - 包体：**283 文件 / 891,187 B / 解包 2,771,221 B / sha1 `015cfe269ede787f01641e4fc40a96dfdd2cc8ec`**，与 dry-run 逐位一致。
+  - 同步结果：`skills/modern-web-guidance` → **v1.0.5**（`f86bda73`，+2 ~14，218/218、0 差异，guides **217** 篇，标识仍 `2026_12_03-43a3eefc`）；`official/superpowers` → **v7.1.0**（`522986da`，15 skill / 81 文件 / 467.8 KiB，索引表重生成，`synced-from` 更新）；`official/ui-ux-pro-max` → `8b1c5264`（~12，89/89、0 差异，注入的 `synced-from` 更新）；`official/vision-liao-memory` → cognee `7b4d0345`（recall 正文 12,190 字符 + improve reference 15,365 字节，两条一并重取）。
+  - README：`版本` 1.2.11、`最近更新` 2026-12-15、结构图 217 篇；official 表 `superpowers` v7.1.0 / 12-12 / 81 文件、`ponytail` v5.4.0 / 12-15、`ui-ux-pro-max` 8b1c5264 / 12-15、`officecli` v1.0.165 / 12-15、`vision-liao-memory` 7b4d0345 / 12-14；skills 表两个 GoogleChrome skill v1.0.5 / 12-14 / 217 篇；变更日志加 1.2.11 条。
+  - 传播：PUT 01:30:46Z → `dist-tags.latest` 01:36:06Z 变 1.2.11，**约 5 分 20 秒**（比前几次 2–3 分钟慢）。
+  - registry 反向核验（`.tmp/verify-tarball-1211.mjs`）：tarball 891,187 B、sha1 = `dist.shasum`、283 条目；包内 README 19,133 字符含「版本 1.2.11」行与 1.2.11 变更条；`modern-web-guidance` **218 文件 / 217 篇**、`rating.md` 与 `element-shape.md` 在包内、标识 `2026_12_03-43a3eefc`；`official/` 不进包；`package.json` 1.2.11。
+  - GitHub Release `v1.2.11` 已建：<https://github.com/phoenixlucky/dsh-skills-wj/releases/tag/v1.2.11>。
+  - 过程：`git push origin main` 一次成功，`git push origin v1.2.11` 首次 `Failed to connect to github.com:443 after 21087 ms`，等 5 秒重试成功（网络闪断，非凭据问题）。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
