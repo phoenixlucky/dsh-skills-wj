@@ -2,6 +2,10 @@
 
 ![license](https://img.shields.io/badge/license-MIT-green) ![npm](https://img.shields.io/npm/v/@tinyforge/dsh-skills-wj?label=npm) ![downloads](https://img.shields.io/npm/dm/@tinyforge/dsh-skills-wj?label=downloads) ![DSH Web Plugin](https://img.shields.io/badge/DSH_Web_Plugin-yes-brightgreen) ![DSH tested up to](https://img.shields.io/badge/DSH_tested_up_to-0.2.2--rc.5-blue)
 
+## Listing statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 > 《尉缭子·战威》：「凡兵，有以道胜，有以威胜，有以力胜。」《孙子·虚实》：「兵无常势，水无常形。」武库不执一胜，亦无定势——官定条目、自有、引入，同库版本化，按需而取。
 
 版本化的 DeepSeek Harness skill 源目录，整仓库可作为一个 DSH bundle 安装。`official/` 放官方目录条目（14 个）：`figma-design-skill` 与另外 6 条为上游全文，剩余 7 条因上游无源、无许可或体积过大仍是摘要条。`skills/` 放自有与引入的 skill（7 个）。
