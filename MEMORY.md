@@ -238,6 +238,15 @@
   - GitHub Release `v1.2.11` 已建：<https://github.com/phoenixlucky/dsh-skills-wj/releases/tag/v1.2.11>。
   - 过程：`git push origin main` 一次成功，`git push origin v1.2.11` 首次 `Failed to connect to github.com:443 after 21087 ms`，等 5 秒重试成功（网络闪断，非凭据问题）。
 
+- 2026-12-15 第三十轮（用户「拉取github最新版」）：本地 `main` 从 `53f6908` 快进到 `11f5057`，与 `origin/main` 0/0；包版本 **1.2.12**。拉入两项：`3d9e647`（README 补 DSH Plugin 收录声明）、`11f5057`（修复已安装包的 bundled skills 路径解析，改 `cordis.patch.yml`、`package.json`、README，版本升至 1.2.12）。拉取前工作树干净；拉取后 `node scripts/check-skills.mjs` → `OK 21 skill document(s) valid`。本轮只拉取，未安装或发版。
+  - 环境读数：`workspace-write` 下带 `http.proxy/https.proxy=http://127.0.0.1:7892` 的 `git fetch` 与直连 `git ls-remote` 均报 `schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS`；同一条代理 `fetch origin --prune --tags` 放宽到 `danger-full-access` 后成功。与 AGENTS 第 12 条同属沙箱读不到本机 TLS 凭据，不是仓库或远端问题。
+
+- 2026-12-15 第三十一轮（晚间，用户「检查一下上游更新」；距上一轮 8 小时 52 分；基线 `11f5057`、**版本 1.2.12**，工作树带另一会话未提交的 `MEMORY.md` 第三十轮记录——拉取 GitHub 最新版时拉入 `3d9e647` README 的 DSH Plugin 收录声明与 `11f5057` 修复已安装包 bundled skills 路径解析，未安装未发版）：**3 项内容型变化，其余未动**。本轮只读核查，未改任何 skill 内容、README 或版本号。
+  - **`skills/zuowang-skill` 落后一个大版本：v2.2.0 → v3.0.0**（`eaf446c2`，2026-12-15T07:15Z，"Release 3.0.0: restructure skill and add platform evaluations"）。上游 18 文件 / 104.9 KiB：`SKILL.md` 重写（16,184 → 7,013 B / 106 行，改为「三忘三守」+「静、观、行」框架，description 更收缩——只在前文影响当前、修正改前决定、承诺未结、上下文掩盖请求、想复述或为旧答辩护，以及 CLAUDE.md/AGENTS.md 的只读审计时触发；日常遵循指令文件不算审计请求）、`references/instruction-audit.md` 更新（6,114 B）、**新增 `evals/` 12 文件**（Node 24 内置模块的坐忘行为评测：adapters cli/dsh/evidence、cases、fixtures、grader、report、runner、runtime、offline.test、README；基线 18 会话 + 候选 12 会话，全量 156，实机与盲评消耗平台额度）、`package.json`（3.0.0、Apache-2.0）。仓库级 `.gitignore`/`README.md`/`package.json` 仍不镜像（用户此前明确「zuowang 的协议不用管」）。
+  - **`official/zerotoken-skill` 摘要已失真：上游 v1.18.0 → v2.0.0**（HEAD `c0a23ffc`，12-15）。上游 `SKILL.md` 从 7,219 字符 / 192 行砍到 **2,765 字符 / 57 行**：description 改为「用于编程、调试、项目分析、文件处理与日志审查，或点名调用；跳过无关聊天与创作」；决策表从四档扩为 **A–E 任务类型 + 独立叠加 F/G 环境**（Windows PowerShell 禁 bash / Linux 用 sh 或 zsh），输出长短与验证深度分开判断，新增「不得用固定调用次数限制必要验证」；支持无 Python 环境的宿主等价能力回退；新增按项目隔离的记忆标签、配置变更失效与清理（跨会话复用前核实项目/配置/可写范围，只存已验证非敏感事实）；CHANGELOG 另记三组对照评测与三系统 CI（Codex / Claude Code / DeepSeek Harness，效果待实测）。能力声明照旧（filesystem-read/write、batch-edit、编码转换、GBK 污染检测、git 本地配置）。**摘要需按 2.0.0 重写**。
+  - **`official/ui-ux-pro-max` 落后**：`8b1c5264` → `527fd5e8`（12-15），仅 2 文件：`data/data-provenance.json` 的 ref 由 `https://s2.spectrum.adobe.com/index.html` 改为 `https://spectrum.adobe.com/`，`scripts/validate_data.py` 白名单域名同步去 `s2.`；89 文件不变。
+  - **未变**：`modern-web-guidance` v1.0.5（`f86bda73`，218 文件一致）、`chrome-extensions`、anthropics 四个（`c82f95bc`）、`superpowers` v7.1.0 归档（`522986da`，81 文件）、`ponytail`（HEAD 仍 `c0184881`）、`officecli` v1.0.165、cognee `7b4d0345`（recall/improve）、`taste-skill`、`figma`、`moon-lovers`、`weiliaozi` 均无变化。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
