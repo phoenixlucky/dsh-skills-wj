@@ -247,6 +247,16 @@
   - **`official/ui-ux-pro-max` 落后**：`8b1c5264` → `527fd5e8`（12-15），仅 2 文件：`data/data-provenance.json` 的 ref 由 `https://s2.spectrum.adobe.com/index.html` 改为 `https://spectrum.adobe.com/`，`scripts/validate_data.py` 白名单域名同步去 `s2.`；89 文件不变。
   - **未变**：`modern-web-guidance` v1.0.5（`f86bda73`，218 文件一致）、`chrome-extensions`、anthropics 四个（`c82f95bc`）、`superpowers` v7.1.0 归档（`522986da`，81 文件）、`ponytail`（HEAD 仍 `c0184881`）、`officecli` v1.0.165、cognee `7b4d0345`（recall/improve）、`taste-skill`、`figma`、`moon-lovers`、`weiliaozi` 均无变化。
 
+- 2026-12-15 第三十二轮（用户「发布」，接第三十一轮核查的三项）：**三项已同步 + 1.2.13 已发布**。提交 `5e54b48`（发版）、annotated tag `v1.2.13` 均已推；`npm publish` 成功（`+ @tinyforge/dsh-skills-wj@1.2.13`，日志 `2026-12-15T11_57_37_923Z-debug-0.log` 第 32 行 `http fetch PUT 202`，8654 ms）。
+  - 包体：**295 文件 / 907,457 B / 解包 2,813,116 B / sha1 `4fcb118d86b0b8fe5f1fb965004687ba3af333f9`**，与 dry-run 逐位一致。
+  - `skills/zuowang-skill` → **v3.0.0**（`eaf446c2`）：+12 ~1；镜像 SKILL.md（重写，6987 字符，含「三忘三守」）、`references/instruction-audit.md`、`evals/` 12 文件、LICENSE，共 **15 文件**；仓库级 `.gitignore`/`README.md`/`package.json` 未镜像（沿用「zuowang 的协议不用管」）；SKILL.md 注入 `synced-from: …eaf446c2 (v3.0.0)`。宿主 catalog 当场刷新出 v3 的新 description（含 "Skip independent requests and routine work that merely follows those files."）。
+  - `official/ui-ux-pro-max` → `527fd5e8`：~2（`data/data-provenance.json`、`scripts/validate_data.py`），89 文件，`synced-from` 更新。
+  - `official/zerotoken-skill` 摘要按上游 **v2.0.0** 重写：任务 A–E + 环境 F/G 独立叠加、输出长短与验证深度分开判断、「不得用固定调用次数限制必要验证」、局部读取用等价宿主检索或 rg、无 Python 回落宿主等价能力、按项目隔离的记忆标签；能力披露列全 `scripts/`（zt.py / batch_edit.py / fix_encoding.py / safe_io.py / detect_gbk_contamination.py / detect_env.py / memory.py / audit_encoding.py / audit_skill.py / verify_output.py / init_env.ps1 等）。
+  - README：`版本` 1.2.13、结构图 zuowang 行改 v3.0.0 + evals/、`ui-ux-pro-max` rev `527fd5e8`、`zerotoken-skill` v2.0.0 / 12-15、`zuowang-skill` 行改 3.0.0 / `eaf446c2` / 12-15 / 15 文件、变更日志加 1.2.13 条。
+  - 传播：PUT 11:57:37Z → `dist-tags.latest` 12:03:00Z 变 1.2.13，**约 5 分 23 秒**（连续两轮 ~5 分钟）。
+  - registry 反向核验（`.tmp/verify-tarball-1213.mjs`）：tarball 907,457 B、sha1 = `dist.shasum`、295 条目；包内 README 含「版本 1.2.13」行与 1.2.13 变更条；`skills/zuowang-skill` 15 文件 / evals 12、SKILL.md 含 `synced-from … eaf446c2` 与「三忘三守」；`modern-web-guidance` 218 文件；`official/` 不进包；`package.json` 1.2.13。
+  - GitHub Release `v1.2.13` 已建：<https://github.com/phoenixlucky/dsh-skills-wj/releases/tag/v1.2.13>。
+
 ## 待确认
 
 - ~~是否把本地目录初始化为 git 仓库并配置 remote，改为常规 `git push` 发布~~ **已解决（2026-11-18 第八轮）**：本地本来就是 git 仓库（6 提交、分支 `master`、无 remote），已补 `origin=https://github.com/phoenixlucky/dsh-skills-wj.git`、改名 `main`、合并网页端历史后推送；`git` 2.56.1 与 `gh` 2.93.0 都在 PATH。
