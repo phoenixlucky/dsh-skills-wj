@@ -14,7 +14,7 @@ This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repos
 | --- | --- |
 | 仓库 | <https://github.com/phoenixlucky/dsh-skills-wj>（公开） |
 | 包 | npm [`@tinyforge/dsh-skills-wj`](https://www.npmjs.com/package/@tinyforge/dsh-skills-wj) |
-| 版本 | `1.2.11` |
+| 版本 | `1.2.12` |
 | 许可 | 自有内容 MIT；`figma-design-skill` 上游 MIT；`chrome-extensions`、`modern-web-guidance` 上游 Apache-2.0（GoogleChrome/modern-web-guidance） |
 | 最近更新 | 2026-12-15 |
 
@@ -165,7 +165,7 @@ npm 包里只有 `cordis.patch.yml` + `icon.webp` + `locale/*.json` + `skills/` 
   disabled: false
 ```
 
-仓库内的 `cordis.patch.yml` 保留的是维护者本机绝对路径，其他机器请改成自己的检出路径。注意这一行只挂 `skills/`，`official/` 由官方 provider 自己按 assetRoot 读，两者互不影响。
+仓库内的 `cordis.patch.yml` 使用 DSH Loader 支持的 `!!js` 表达式：加载时从 `baseUrl` 解析本包已安装的 `package.json`，再把相邻的 `skills/` 目录交给 `skill-filesystem`。npm、链接安装或换目录后的副本都按各自安装位置解析，不再需要手改本机绝对路径。注意这一行只挂随包分发的 `skills/`，`official/` 由官方 provider 自己按 assetRoot 读，两者互不影响。
 
 ## 新增或调整 skill
 
@@ -178,6 +178,7 @@ npm 包里只有 `cordis.patch.yml` + `icon.webp` + `locale/*.json` + `skills/` 
 
 语义化版本。`1.0.0` 起以下约定保持不变：`skills/<name>/SKILL.md` 布局、bundle 挂载方式、`package.json` 的 `dsh.bundle` 声明。
 
+- **1.2.12**（2026-12-15）修复已发布 bundle 的不可移植技能路径：`cordis.patch.yml` 的 `bundledSkillDir` 不再硬编码 `E:/home/dsh-skills-wj/skills`，改为在 Loader 求值 `!!js` 时从 profile 配置的 `baseUrl` 解析已安装的 `@tinyforge/dsh-skills-wj/package.json`，取其所在目录下的 `skills/`。在全新隔离 `DSH_HOME` 安装打包产物后，DSH `0.3.0-rc.2` 的 Web profile 可成功启动；`official/`、各 skill 正文与打包 `files` 范围不变。
 - **1.0.0**（2026-11-18）首个稳定版本：`zuowang-skill` 定稿，README 与 MIT 许可证补齐，发布公开仓库并打 `v1.0.0` Release。
 - **1.1.x**：引入 `official/` 官方目录、`chrome-extensions` 与 `modern-web-guidance`；新增 `scripts/check-skills.mjs` 与 `.githooks/pre-commit`。
 - **1.2.0**（2026-11-18）首个 npm 版本：将 `official/wj-forge/<name>/` 拍平为 `official/<name>/`（14 条全部保留在同一层），`figma-design-skill` 同时由 2.4.2 升级到 **2.16.0**（正文 411 行 + references 208/211/228 行）；`check-skills.mjs` 的 `OFFICIAL_SKILLS` 同步为 14 个平铺目录；`package.json` 新增 `publishConfig`（public）与 `prepublishOnly`（发布前强制跑 `check:skills`）；本机仓库首次接上 `origin`，与网页端建库历史合并后统一推到 `main`。
