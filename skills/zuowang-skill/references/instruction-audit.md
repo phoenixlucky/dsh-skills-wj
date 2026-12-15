@@ -7,12 +7,12 @@ Scope of this worksheet: what is written **into** standing files. How long an an
 ## 0. Gate and scope
 
 1. Restate what is being audited and what “done” means: a report the user can approve, not an edited file.
-2. Confirm read-only. No create, edit, rename, or delete in this phase — including “harmless” fixes and formatting.
+2. Apply the read-only boundary immediately. Do not ask again for permission to inspect the supplied scope. No create, edit, rename, or delete in this phase.
 3. Note the host and version. Where a skill or rules file is loaded from is a fact about that host; read its own documentation or install directory rather than assuming.
 
 ## 1. Inventory
 
-- Locate every standing file: repository root, subdirectories (directory-scoped rules), and the user/home scope if the host loads one. Report the scope each file governs — a rule in `packages/api/AGENTS.md` does not govern the repo. Example: `rg --files -g 'CLAUDE.md' -g 'AGENTS.md' -g '*.rules.md'` (add the host's own rules-file name once you know it).
+- Locate standing files within the requested scope. Check the root and relevant subdirectories, including ignored local rules. For example, `rg --files --hidden --no-ignore -g '!.git' -g '!node_modules' -g 'CLAUDE.md' -g 'AGENTS.md' -g '*.rules.md'`. Include a host's user-level file only when relevant and in scope. Record directory boundaries and gaps in coverage.
 - Record per file: path, scope, line count, byte size, and what it claims to be authoritative for.
 - Flag cross-file duplication and contradiction. Two rules that disagree are worse than one missing rule: the model resolves them by chance.
 - Flag content whose subject no longer exists: paths that moved, modules that were removed, commands that no longer run, tooling that was replaced.
@@ -66,7 +66,7 @@ Rules for the report:
 
 - Every CUT row carries a replacement source; every MOVE row carries a target name.
 - Group KEEP rows by the constraint they protect, so the user can see what the file is still for.
-- End with the confirmation question, not with the plan already executed.
+- If edits are requested and await confirmation, ask once about the proposed changes. For a report-only request, stop with the report.
 
 ## 5. After confirmation
 

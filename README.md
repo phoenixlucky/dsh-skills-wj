@@ -14,7 +14,7 @@ This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repos
 | --- | --- |
 | 仓库 | <https://github.com/phoenixlucky/dsh-skills-wj>（公开） |
 | 包 | npm [`@tinyforge/dsh-skills-wj`](https://www.npmjs.com/package/@tinyforge/dsh-skills-wj) |
-| 版本 | `1.2.12` |
+| 版本 | `1.2.13` |
 | 许可 | 自有内容 MIT；`figma-design-skill` 上游 MIT；`chrome-extensions`、`modern-web-guidance` 上游 Apache-2.0（GoogleChrome/modern-web-guidance） |
 | 最近更新 | 2026-12-15 |
 
@@ -25,7 +25,7 @@ official/                        官方目录：由 @deepseek-ai/dsh-skill-offic
   figma-design-skill/            SKILL.md（v2.16.0）+ references/ 3 篇（自带 LICENSE、source-url）
   <name>/SKILL.md                6 个已是上游全文（含 reference/、scripts/、LICENSE）；7 个仍是摘要条
 skills/                          bundle 根：SKILL.md + 可选 references/、guides/
-  zuowang-skill/                 自有（v2.2.0：SKILL.md + references/instruction-audit.md + LICENSE）
+  zuowang-skill/                 自有（v3.0.0：SKILL.md + references/instruction-audit.md + evals/ 评测套件 + LICENSE）
   chrome-extensions/             外部引入（SKILL.md + 19 篇 references/extensions + 4 篇 webstore）
   modern-web-guidance/           外部引入（SKILL.md + 217 篇 guides/**）
   mcp-builder/                   外部引入 anthropics/skills（SKILL.md + reference/ 5 篇 + scripts/ 4 个，11 个文件）
@@ -62,12 +62,12 @@ package.json                     dsh.bundle 声明与 check:skills 脚本
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | **v7.1.0** | 2026-12-12 | 全文：15 个 skill 归档于 `reference/`（rev `522986da`，81 文件） |
 | `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | **v5.4.0** | 2026-12-15 | 全文（`skills/ponytail/` 自 `ebd8654c` 起未变；上游更新在 hooks 与新增 skill） |
 | `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **v2.5.1** | 2026-11-27 | 摘要条（上游 1631 文件 / 34.9 MiB，未镜像；11-27 那批提交未触及 skill 正文） |
-| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | **v2.15.0** | 2026-12-15 | 全文：89 文件 / 3.7 MiB（rev `8b1c5264`） |
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | **v2.15.0** | 2026-12-15 | 全文：89 文件 / 3.7 MiB（rev `527fd5e8`） |
 | `officecli` | [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | **v1.0.165** | 2026-12-15 | 全文（SKILL.md 25.8 KiB，与上游一致；12-15 的提交只动 CLI 与版本号） |
 | `vision-liao-memory` | [topoteretes/cognee](https://github.com/topoteretes/cognee) · `.agents/skills/` | 无 tag | 2026-12-14 | 全文：`cognee-recall` 作正文 + `reference/cognee-improve-sessions.md`（rev `7b4d0345`，12-15 两条一并重取） |
 | `github` | [clawhub.ai/steipete/github](https://clawhub.ai/steipete/github) | 无版本号 | 2026-06-17 | 摘要条（非 GitHub 仓库，无法核对） |
 | `moon-lovers` | [phoenixlucky/moon-lovers-skill](https://github.com/phoenixlucky/moon-lovers-skill) | **v1.4.5** | 2026-06-18 | 摘要条（上游仓库**无 LICENSE**，未获再分发授权） |
-| `zerotoken-skill` | [phoenixlucky/zerotoken-skill](https://github.com/phoenixlucky/zerotoken-skill) | **v1.18.0** | 2026-11-30 | 摘要条（上游 **GPL-3.0**，与本库 MIT 不兼容，未镜像；摘要已按 1.18.0 校正，含能力披露） |
+| `zerotoken-skill` | [phoenixlucky/zerotoken-skill](https://github.com/phoenixlucky/zerotoken-skill) | **v2.0.0** | 2026-12-15 | 摘要条（上游 **GPL-3.0**，与本库 MIT 不兼容，未镜像；摘要已按 2.0.0 重写，含能力披露） |
 | `weiliaozi-skill` | [phoenixlucky/weiliaozi-skill](https://github.com/phoenixlucky/weiliaozi-skill) | **v2.2.1** | 2026-09-24 | 全文：8 文件 / 2.9 MiB（rev `0f96cdcd`） |
 
 > 「上游更新」取上游默认分支最新提交时间（Asia/Shanghai）；有 tag 的写 tag，无 tag 的写最新提交。摘要条只跟版本，不携带上游正文。来源未确认的三个标「未知」，不做推测。
@@ -76,7 +76,7 @@ package.json                     dsh.bundle 声明与 check:skills 脚本
 
 | skill | 来源 | 版本 | 上游更新 | 本地 |
 | --- | --- | --- | --- | --- |
-| `zuowang-skill` | [phoenixlucky/zuowang-skill](https://github.com/phoenixlucky/zuowang-skill) | 无 tag（skill 内 `package.json` 为 **2.2.0**；rev `0cec60c9`） | 2026-12-02 | 与上游一致（SKILL.md + `references/instruction-audit.md` + LICENSE，32 KiB） |
+| `zuowang-skill` | [phoenixlucky/zuowang-skill](https://github.com/phoenixlucky/zuowang-skill) | 无 tag（skill 内 `package.json` 为 **3.0.0**；rev `eaf446c2`） | 2026-12-15 | 与上游一致（SKILL.md + `references/instruction-audit.md` + `evals/` 12 文件 + LICENSE，共 15 文件） |
 | `chrome-extensions` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) · `skills/chrome-extensions` | 仓库 tag **v1.0.5** | 2026-12-14 | 与上游一致（24 个文件，v1.0.5 内该目录无变化） |
 | `modern-web-guidance` | 同上 · `skills/modern-web-guidance` | 仓库 tag **v1.0.5**；skill 内标识 **`2026_12_03-43a3eefc`** | 2026-12-14 | 与上游一致（17 个 guides 主题 / 217 篇） |
 | `mcp-builder` | [anthropics/skills](https://github.com/anthropics/skills) · `skills/mcp-builder` | 无 tag（rev `c82f95bc`） | 2026-12-05 | 与上游一致（11 个文件） |
@@ -178,6 +178,7 @@ npm 包里只有 `cordis.patch.yml` + `icon.webp` + `locale/*.json` + `skills/` 
 
 语义化版本。`1.0.0` 起以下约定保持不变：`skills/<name>/SKILL.md` 布局、bundle 挂载方式、`package.json` 的 `dsh.bundle` 声明。
 
+- **1.2.13**（2026-12-15）同步上游最新：`zuowang-skill` → **v3.0.0**（`eaf446c2`：`SKILL.md` 重写为「三忘三守」+「静、观、行」框架并收窄触发条件，`references/instruction-audit.md` 更新，新增 `evals/` 12 文件——Node 24 内置模块的行为评测套件；仓库级 `.gitignore`/`README.md`/`package.json` 不镜像）；`official/ui-ux-pro-max` → `527fd5e8`（仅 2 文件：`data/data-provenance.json` 的 ref 去 `s2.` 子域与 `scripts/validate_data.py` 白名单同步，89 文件不变）；`official/zerotoken-skill` 摘要按上游 **v2.0.0** 重写（任务 A–E + 环境 F/G 独立叠加、「不得用固定调用次数限制必要验证」、无 Python 回退、按项目隔离的记忆标签与清理入口，能力披露照旧）。`chrome-extensions`、`modern-web-guidance` v1.0.5、`superpowers` v7.1.0、cognee 7b4d0345、`ponytail`、`officecli` 均无变化。
 - **1.2.12**（2026-12-15）修复已发布 bundle 的不可移植技能路径：`cordis.patch.yml` 的 `bundledSkillDir` 不再硬编码 `E:/home/dsh-skills-wj/skills`，改为在 Loader 求值 `!!js` 时从 profile 配置的 `baseUrl` 解析已安装的 `@tinyforge/dsh-skills-wj/package.json`，取其所在目录下的 `skills/`。在全新隔离 `DSH_HOME` 安装打包产物后，DSH `0.3.0-rc.2` 的 Web profile 可成功启动；`official/`、各 skill 正文与打包 `files` 范围不变。
 - **1.0.0**（2026-11-18）首个稳定版本：`zuowang-skill` 定稿，README 与 MIT 许可证补齐，发布公开仓库并打 `v1.0.0` Release。
 - **1.1.x**：引入 `official/` 官方目录、`chrome-extensions` 与 `modern-web-guidance`；新增 `scripts/check-skills.mjs` 与 `.githooks/pre-commit`。
