@@ -4,9 +4,9 @@ description: >-
   Suites of development-process skills (brainstorming, planning, plans execution, TDD,
   systematic debugging, subagent dispatch, code review request/receipt, git worktrees, branch
   finishing, skill authoring). Use when a task should follow the superpowers workflow instead of
-  ad-hoc steps. Full text of all 15 upstream skills lives under reference/.
+  ad-hoc steps. Full text of all upstream skills lives under reference/.
 source-url: https://github.com/obra/superpowers
-synced-from: obra/superpowers@22f0b463, 全文镜像于 2026-11-24（15 个 skill 归档在 reference/）
+synced-from: obra/superpowers@522986da (v7.1.0), 全文镜像于 2026-12-15（15 个 skill 归档在 reference/）
 ---
 
 # Superpowers（15 个 skill 的集合）
@@ -22,7 +22,7 @@ synced-from: obra/superpowers@22f0b463, 全文镜像于 2026-11-24（15 个 skil
 | [`finishing-a-development-branch`](reference/finishing-a-development-branch/SKILL.md) | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work | 1 |
 | [`receiving-code-review`](reference/receiving-code-review/SKILL.md) | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation | 1 |
 | [`requesting-code-review`](reference/requesting-code-review/SKILL.md) | Use when completing tasks, implementing major features, or before merging to verify work meets requirements | 2 |
-| [`subagent-driven-development`](reference/subagent-driven-development/SKILL.md) | Use when executing implementation plans with independent tasks in the current session | 15 |
+| [`subagent-driven-development`](reference/subagent-driven-development/SKILL.md) | Use when executing implementation plans with independent tasks in the current session | 16 |
 | [`systematic-debugging`](reference/systematic-debugging/SKILL.md) | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes | 6 |
 | [`test-driven-development`](reference/test-driven-development/SKILL.md) | Use when implementing any feature or bugfix, before writing implementation code | 2 |
 | [`using-git-worktrees`](reference/using-git-worktrees/SKILL.md) | Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback | 1 |
