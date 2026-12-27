@@ -14,9 +14,9 @@ This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repos
 | --- | --- |
 | 仓库 | <https://github.com/phoenixlucky/dsh-skills-wj>（公开） |
 | 包 | npm [`@tinyforge/dsh-skills-wj`](https://www.npmjs.com/package/@tinyforge/dsh-skills-wj) |
-| 版本 | `1.2.13` |
+| 版本 | `1.2.14` |
 | 许可 | 自有内容 MIT；`figma-design-skill` 上游 MIT；`chrome-extensions`、`modern-web-guidance` 上游 Apache-2.0（GoogleChrome/modern-web-guidance） |
-| 最近更新 | 2026-12-15 |
+| 最近更新 | 2026-12-27 |
 
 ## 结构
 
@@ -178,6 +178,7 @@ npm 包里只有 `cordis.patch.yml` + `icon.webp` + `locale/*.json` + `skills/` 
 
 语义化版本。`1.0.0` 起以下约定保持不变：`skills/<name>/SKILL.md` 布局、bundle 挂载方式、`package.json` 的 `dsh.bundle` 声明。
 
+- **1.2.14**（2026-12-27）放宽宿主版本上限，支持 DSH 0.4.0 系列：`engines.dsh` 与两个 peer（`@deepseek-ai/dsh-skill-filesystem`、`@deepseek-ai/dsh-tool-skill`）的区间由 `>=0.2.2-rc.1 <0.4.0-0` 改为 **`>=0.2.2-rc.1 <0.5.0-0`**，其余一律不动，`skills/`、`official/` 内容与挂载方式不变。0.4.0-rc.1 侧仅做静态核对：npm 上 `@deepseek-ai/dsh-base@0.4.0-rc.1`／`dsh-web-app@0.4.0-rc.1` 仍声明 `skill-filesystem`、`tool-skill` 两个 id；两个 peer 包在 0.4.0-rc.1 的入口导出与 `.d.ts` 签名和 0.3.0-rc.5 相同；`engines.dsh` 的宿主判定仍是 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`（`dsh-app-boot/src/plugin-compatibility.ts` 两版逐字相同），新区间覆盖 `0.4.0-alpha.1`、`0.4.0-rc.1`、`0.4.0`、`0.4.x`，对 `0.5.0-0` 起不成立。本版**未在 0.4.0-rc.1 宿主里实际装载或实跑技能页**，所以标题下「DSH 实测上限」徽章仍标 `0.2.2-rc.5`，待真实宿主实测后再动。
 - **1.2.13**（2026-12-15）同步上游最新：`zuowang-skill` → **v3.0.0**（`eaf446c2`：`SKILL.md` 重写为「三忘三守」+「静、观、行」框架并收窄触发条件，`references/instruction-audit.md` 更新，新增 `evals/` 12 文件——Node 24 内置模块的行为评测套件；仓库级 `.gitignore`/`README.md`/`package.json` 不镜像）；`official/ui-ux-pro-max` → `527fd5e8`（仅 2 文件：`data/data-provenance.json` 的 ref 去 `s2.` 子域与 `scripts/validate_data.py` 白名单同步，89 文件不变）；`official/zerotoken-skill` 摘要按上游 **v2.0.0** 重写（任务 A–E + 环境 F/G 独立叠加、「不得用固定调用次数限制必要验证」、无 Python 回退、按项目隔离的记忆标签与清理入口，能力披露照旧）。`chrome-extensions`、`modern-web-guidance` v1.0.5、`superpowers` v7.1.0、cognee 7b4d0345、`ponytail`、`officecli` 均无变化。
 - **1.2.12**（2026-12-15）修复已发布 bundle 的不可移植技能路径：`cordis.patch.yml` 的 `bundledSkillDir` 不再硬编码 `E:/home/dsh-skills-wj/skills`，改为在 Loader 求值 `!!js` 时从 profile 配置的 `baseUrl` 解析已安装的 `@tinyforge/dsh-skills-wj/package.json`，取其所在目录下的 `skills/`。在全新隔离 `DSH_HOME` 安装打包产物后，DSH `0.3.0-rc.2` 的 Web profile 可成功启动；`official/`、各 skill 正文与打包 `files` 范围不变。
 - **1.0.0**（2026-11-18）首个稳定版本：`zuowang-skill` 定稿，README 与 MIT 许可证补齐，发布公开仓库并打 `v1.0.0` Release。
